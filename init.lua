@@ -60,12 +60,14 @@ require("lazy").setup({
                 }
             }
         }
-    }, {
+    }, -- telescope
+    {
         'nvim-telescope/telescope.nvim',
         tag = 'v0.1.9',
         dependencies = {'nvim-lua/plenary.nvim'}
 
-    }, {
+    }, -- treesitter
+    {
 
         "nvim-treesitter/nvim-treesitter",
         branch = 'master',
@@ -89,6 +91,11 @@ require("lazy").setup({
             })
 
         end
+    }, {
+        "nvim-neo-tree/neo-tree.nvim",
+        branch = "v3.x",
+        dependencies = {"nvim-lua/plenary.nvim", "MunifTanjim/nui.nvim", "DaikyXendo/nvim-material-icon"},
+        lazy = false
     }},
     -- colorscheme that will be used when installing plugins.
     install = {
@@ -115,4 +122,5 @@ vim.keymap.set('n', '<leader>fh', builtin.help_tags, {
     desc = 'Telescope help tags'
 })
 
+vim.keymap.set('n','<leader>n',':Neotree filesystem reveal right<CR>',{})
 vim.cmd [[colorscheme tokyonight]]
