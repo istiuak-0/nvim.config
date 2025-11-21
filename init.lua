@@ -65,6 +65,30 @@ require("lazy").setup({
         tag = 'v0.1.9',
         dependencies = {'nvim-lua/plenary.nvim'}
 
+    }, {
+
+        "nvim-treesitter/nvim-treesitter",
+        branch = 'master',
+        lazy = false,
+        build = ":TSUpdate",
+        config = function()
+            local treesitter_configs = require("nvim-treesitter.configs")
+
+            treesitter_configs.setup({
+                ensure_installed = {"lua", "javascript", "typescript", "tsx", "html", "css", "json", "json5", "yaml",
+                                    "dockerfile", "graphql", "sql", "rust", "markdown", "markdown_inline", "toml"},
+                sync_install = false,
+                auto_install = true,
+                highlight = {
+                    enable = true
+                },
+                indent = {
+                    enable = true
+                }
+
+            })
+
+        end
     }},
     -- colorscheme that will be used when installing plugins.
     install = {
@@ -76,14 +100,19 @@ require("lazy").setup({
     }
 })
 
-
--- Need To Change these short couts according to my comfort
+-- Need To Change these short cuts according to my comfort
 local builtin = require('telescope.builtin')
-vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = 'Telescope find files' })
-vim.keymap.set('n', '<leader>fg', builtin.live_grep, { desc = 'Telescope live grep' })
-vim.keymap.set('n', '<leader>fb', builtin.buffers, { desc = 'Telescope buffers' })
-vim.keymap.set('n', '<leader>fh', builtin.help_tags, { desc = 'Telescope help tags' })
-
-
+vim.keymap.set('n', '<leader>ff', builtin.find_files, {
+    desc = 'Telescope find files'
+})
+vim.keymap.set('n', '<leader>fg', builtin.live_grep, {
+    desc = 'Telescope live grep'
+})
+vim.keymap.set('n', '<leader>fb', builtin.buffers, {
+    desc = 'Telescope buffers'
+})
+vim.keymap.set('n', '<leader>fh', builtin.help_tags, {
+    desc = 'Telescope help tags'
+})
 
 vim.cmd [[colorscheme tokyonight]]
