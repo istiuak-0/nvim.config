@@ -1,4 +1,4 @@
-return {
+return {{
     'nvim-telescope/telescope.nvim',
     tag = 'v0.1.9',
     dependencies = {'nvim-lua/plenary.nvim'},
@@ -18,4 +18,21 @@ return {
             desc = 'Telescope help tags'
         })
     end
-}
+}, {
+
+    "nvim-telescope/telescope-ui-select.nvim",
+
+    config = function()
+        local tsc = require("telescope")
+
+        tsc.setup({
+            extensions = {
+                ["ui-select"] = {require("telescope.themes").get_dropdown {}}
+            }
+        })
+
+        tsc.load_extension("ui-select")
+
+    end
+
+}}
